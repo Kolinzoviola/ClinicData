@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthopaedic Clinic Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Orthopaedic Clinic Management System</h1>
+            <p class="subtitle">Patient Registration & Visit Tracking</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab-btn" onclick="showTab('register-patient')">Register Patient</button>
+            <button class="tab-btn" onclick="showTab('record-visit')">Record Visit</button>
+            <button class="tab-btn" onclick="showTab('patients')">All Patients</button>
+            <button class="tab-btn" onclick="showTab('visits')">All Visits</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Patients</h3>
+                    <p class="stat-number" id="totalPatients">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Visits</h3>
+                    <p class="stat-number" id="totalVisits">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>New Cases</h3>
+                    <p class="stat-number" id="newCases">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Old Cases</h3>
+                    <p class="stat-number" id="oldCases">0</p>
+                </div>
+            </div>
+
+            <div class="clinic-schedule">
+                <h3>Clinic Schedule</h3>
+                <div class="schedule-grid">
+                    <div class="schedule-card trauma">
+                        <h4>Tuesday</h4>
+                        <p>Trauma/Fracture Clinic</p>
+                    </div>
+                    <div class="schedule-card ortho">
+                        <h4>Friday</h4>
+                        <p>Orthopaedic Clinic</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Patient Tab -->
+        <div id="register-patient" class="tab-content">
+            <h2>Register New Patient</h2>
+            <form id="patientForm" class="form">
+                <div class="form-group">
+                    <label for="patient_id">Patient ID *</label>
+                    <input type="text" id="patient_id" required placeholder="e.g., OP-2024-001">
+                </div>
+                <div class="form-group">
+                    <label for="name">Patient Name *</label>
+                    <input type="text" id="name" required placeholder="Full Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" required min="0" max="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact Number *</label>
+                    <input type="tel" id="contact" required placeholder="Phone Number">
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" rows="3" placeholder="Full Address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="clinical_history">Clinical History</label>
+                    <textarea id="clinical_history" rows="4" placeholder="Past medical history, previous conditions, surgeries, etc."></textarea>
+                </div>
+
+                <hr style="margin: 20px 0; border-color: #ddd;">
+                <h3 style="color: #1e3c72; margin-bottom: 15px;">Attach Medical Files (Optional)</h3>
+
+                <div class="form-group">
+                    <label for="patient_files">Upload X-Rays, Reports, or Investigations</label>
+                    <input type="file" id="patient_files" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.dcm">
+                    <small class="form-hint">You can select multiple files. Accepted: JPG, PNG, PDF, DOC, DOCX, DICOM (Max 50MB each)</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register Patient</button>
+            </form>
+        </div>
+
+        <!-- Record Visit Tab -->
+        <div id="record-visit" class="tab-content">
+            <h2>Record Clinic Visit</h2>
+            <form id="visitForm" class="form">
+                <div class="form-group">
+                    <label for="visit_patient_id">Patient ID *</label>
+                    <input type="text" id="visit_patient_id" required placeholder="e.g., OP-2024-001">
+                    <small class="form-hint">Enter existing patient ID or register new patient first</small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="visit_date">Visit Date *</label>
+                        <input type="date" id="visit_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clinic_type">Clinic Type *</label>
+                        <select id="clinic_type" required>
+                            <option value="">Select</option>
+                            <option value="Trauma/Fracture">Trauma/Fracture (Tuesday)</option>
+                            <option value="Orthopaedic">Orthopaedic (Friday)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="case_type">Case Type *</label>
+                    <select id="case_type" required>
+                        <option value="">Select</option>
+                        <option value="New">New Case</option>
+                        <option value="Old">Old Case (Follow-up)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="visit_clinical_history">Clinical History</label>
+                    <textarea id="visit_clinical_history" rows="3" placeholder="Relevant medical history for this visit"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="diagnosis">Diagnosis *</label>
+                    <textarea id="diagnosis" rows="3" required placeholder="Enter diagnosis details"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="treatment_so_far">Treatment So Far</label>
+                    <textarea id="treatment_so_far" rows="3" placeholder="Previous treatment received, medications, procedures done"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="treatment_plan">Treatment Plan</label>
+                    <textarea id="treatment_plan" rows="3" placeholder="Proposed treatment, medications to prescribe, follow-up plans"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" rows="2" placeholder="Any additional information"></textarea>
+                </div>
+
+                <hr style="margin: 20px 0; border-color: #ddd;">
+                <h3 style="color: #1e3c72; margin-bottom: 15px;">Attach Medical Files for This Visit (Optional)</h3>
+
+                <div class="form-group">
+                    <label>File Type</label>
+                    <div style="display: flex; gap: 20px; margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="visit_file_type" value="xrays" checked>
+                            X-Ray
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="visit_file_type" value="investigations">
+                            Investigation/Lab
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="visit_file_type" value="reports">
+                            Report
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="visit_files">Upload Files</label>
+                    <input type="file" id="visit_files" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.dcm">
+                    <small class="form-hint">You can select multiple files. Accepted: JPG, PNG, PDF, DOC, DOCX, DICOM (Max 50MB each)</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Record Visit</button>
+            </form>
+        </div>
+
+        <!-- All Patients Tab -->
+        <div id="patients" class="tab-content">
+            <h2>All Patients</h2>
+            <div class="table-container">
+                <table id="patientsTable">
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Contact</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsTableBody">
+                        <tr>
+                            <td colspan="6" class="no-data">No patients registered yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- All Visits Tab -->
+        <div id="visits" class="tab-content">
+            <h2>All Clinic Visits</h2>
+            <div class="filters">
+                <select id="filterClinicType" onchange="loadVisits()">
+                    <option value="">All Clinics</option>
+                    <option value="Trauma/Fracture">Trauma/Fracture</option>
+                    <option value="Orthopaedic">Orthopaedic</option>
+                </select>
+                <select id="filterCaseType" onchange="loadVisits()">
+                    <option value="">All Cases</option>
+                    <option value="New">New Cases</option>
+                    <option value="Old">Old Cases</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table id="visitsTable">
+                    <thead>
+                        <tr>
+                            <th>Visit Date</th>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Clinic Type</th>
+                            <th>Case Type</th>
+                            <th>Clinical History</th>
+                            <th>Diagnosis</th>
+                            <th>Treatment So Far</th>
+                            <th>Treatment Plan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitsTableBody">
+                        <tr>
+                            <td colspan="9" class="no-data">No visits recorded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
